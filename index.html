@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Search Browser</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-bottom: 1rem;
+    }
+    form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    input[type="text"] {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.375rem;
+      border: 1px solid #4b5563;
+      min-width: 300px;
+      background: #111827;
+      color: #e5e7eb;
+    }
+    button {
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.375rem;
+      border: none;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .engine-select {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    select {
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.375rem;
+      border: 1px solid #4b5563;
+      background: #111827;
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Search Browser</h1>
+  <form id="search-form">
+    <input
+      type="text"
+      id="query"
+      placeholder="Type your search..."
+      autocomplete="off"
+      required
+    />
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="engine-select">
+    Search with
+    <select id="engine">
+      <option value="https://www.google.com/search?q=">Google</option>
+      <option value="https://www.bing.com/search?q=">Bing</option>
+      <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+    </select>
+  </div>
+
+  <script>
+    const form = document.getElementById('search-form');
+    const queryInput = document.getElementById('query');
+    const engineSelect = document.getElementById('engine');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const query = encodeURIComponent(queryInput.value.trim());
+      if (!query) return;
+      const engineUrl = engineSelect.value;
+      const fullUrl = engineUrl + query;
+      // open search in a new tab
+      window.open(fullUrl, '_blank');
+    });
+  </script>
+</body>
+</html>
